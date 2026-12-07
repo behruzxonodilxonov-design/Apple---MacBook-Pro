@@ -1,0 +1,413 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apple - MacBook Pro</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #000;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+nav {
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 35px;
+    background: rgba(0,0,0,.95);
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+}
+
+nav a {
+    color: #ccc;
+    font-size: 13px;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+nav a:hover {
+    color: white;
+}
+
+.apple {
+    font-size: 22px;
+}
+
+.page {
+    display: none;
+    min-height: 100vh;
+    padding-top: 45px;
+    text-align: center;
+}
+
+.page.active {
+    display: block;
+}
+
+.hero {
+    min-height: calc(100vh - 45px);
+    padding: 115px 20px 50px;
+    overflow: hidden;
+    background: #000;
+}
+
+.hero h1 {
+    font-size: 36px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.gradient-text {
+    font-size: clamp(30px, 5vw, 58px);
+    font-weight: 600;
+    background: linear-gradient(
+        90deg,
+        #00c8ff,
+        #568cff,
+        #c45bff,
+        #ff4b9b,
+        #ff9b35
+    );
+    -webkit-background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 15px #a13dff);
+    margin-bottom: 30px;
+}
+
+.laptop {
+    width: 90%;
+    max-width: 1250px;
+    height: 350px;
+    object-fit: contain;
+    margin: 20px auto 35px;
+    display: block;
+    filter: drop-shadow(0 0 30px rgba(70,120,255,.3));
+}
+
+.blue-button {
+    background: #0071e3;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 14px 27px;
+    font-size: 17px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.blue-button:hover {
+    background: #1685f8;
+    transform: scale(1.05);
+}
+
+.price {
+    color: #aaa;
+    font-size: 21px;
+    font-weight: bold;
+    margin-top: 28px;
+}
+
+.available {
+    color: #888;
+    margin-top: 32px;
+    font-size: 17px;
+}
+
+.product-page {
+    padding: 100px 20px;
+}
+
+.product-page h1 {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.product-page p {
+    color: #aaa;
+    font-size: 20px;
+    margin-bottom: 30px;
+}
+
+.product-page img {
+    width: 85%;
+    max-width: 850px;
+    height: 350px;
+    object-fit: contain;
+    margin: 20px;
+}
+
+footer {
+    padding: 30px;
+    color: #777;
+    text-align: center;
+    border-top: 1px solid #222;
+}
+
+@media(max-width: 900px) {
+    nav {
+        justify-content: flex-start;
+        overflow-x: auto;
+        padding: 0 15px;
+        gap: 22px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .hero {
+        padding-top: 120px;
+    }
+
+    .laptop {
+        height: 250px;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <a class="apple" onclick="openPage('home')">●</a>
+    <a onclick="openPage('store')">Store</a>
+    <a onclick="openPage('mac')">Mac</a>
+    <a onclick="openPage('ipad')">iPad</a>
+    <a onclick="openPage('iphone')">iPhone</a>
+    <a onclick="openPage('watch')">Watch</a>
+    <a onclick="openPage('vision')">Vision</a>
+    <a onclick="openPage('airpods')">AirPods</a>
+    <a onclick="openPage('tv')">TV & Home</a>
+    <a onclick="openPage('entertainment')">Entertainment</a>
+    <a onclick="openPage('accessories')">Accessories</a>
+    <a onclick="openPage('support')">Support</a>
+    <a onclick="openPage('search')">⌕</a>
+    <a onclick="openPage('bag')">♧</a>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="page active">
+    <div class="hero">
+
+        <h1>MacBook Pro</h1>
+
+        <div class="gradient-text">
+            Hello, Apple Intelligence.
+        </div>
+
+        <img class="laptop"
+        src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=1600&q=90"
+        alt="MacBook Pro">
+
+        <button class="blue-button" onclick="openPage('order')">
+            Pre-order
+        </button>
+
+        <div class="price">
+            From $1599 or $133.25/mo. for 12 mo.*
+        </div>
+
+        <div class="available">
+            Available starting 11.8
+        </div>
+
+    </div>
+</section>
+
+<!-- STORE -->
+<section id="store" class="page">
+    <div class="product-page">
+        <h1>Apple Store</h1>
+        <p>Discover the world of Apple.</p>
+        <button class="blue-button" onclick="openPage('iphone')">Shop iPhone</button>
+        <button class="blue-button" onclick="openPage('mac')">Shop Mac</button>
+    </div>
+</section>
+
+<!-- MAC -->
+<section id="mac" class="page">
+    <div class="product-page">
+        <h1>MacBook Pro</h1>
+        <p>Mind-blowing power. Beautiful design.</p>
+        <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=1200" alt="MacBook">
+        <br>
+        <button class="blue-button" onclick="openPage('order')">Buy MacBook</button>
+    </div>
+</section>
+
+<!-- IPAD -->
+<section id="ipad" class="page">
+    <div class="product-page">
+        <h1>iPad</h1>
+        <p>Touch. Draw. Create.</p>
+        <img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=1200" alt="iPad">
+        <br>
+        <button class="blue-button" onclick="openPage('order')">Buy iPad</button>
+    </div>
+</section>
+
+<!-- IPHONE -->
+<section id="iphone" class="page">
+    <div class="product-page">
+        <h1>iPhone</h1>
+        <p>Meet the latest iPhone.</p>
+        <img src="https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=1200" alt="iPhone">
+        <br>
+        <button class="blue-button" onclick="openPage('order')">Buy iPhone</button>
+    </div>
+</section>
+
+<!-- WATCH -->
+<section id="watch" class="page">
+    <div class="product-page">
+        <h1>Apple Watch</h1>
+        <p>A healthy leap ahead.</p>
+        <img src="https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?w=1200" alt="Apple Watch">
+        <br>
+        <button class="blue-button" onclick="openPage('order')">Buy Watch</button>
+    </div>
+</section>
+
+<!-- VISION -->
+<section id="vision" class="page">
+    <div class="product-page">
+        <h1>Apple Vision Pro</h1>
+        <p>Welcome to spatial computing.</p>
+        <button class="blue-button" onclick="openPage('order')">Explore</button>
+    </div>
+</section>
+
+<!-- AIRPODS -->
+<section id="airpods" class="page">
+    <div class="product-page">
+        <h1>AirPods</h1>
+        <p>Sound that moves you.</p>
+        <img src="https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?w=1200" alt="AirPods">
+        <br>
+        <button class="blue-button" onclick="openPage('order')">Buy AirPods</button>
+    </div>
+</section>
+
+<!-- TV -->
+<section id="tv" class="page">
+    <div class="product-page">
+        <h1>TV & Home</h1>
+        <p>Entertainment at home.</p>
+    </div>
+</section>
+
+<!-- ENTERTAINMENT -->
+<section id="entertainment" class="page">
+    <div class="product-page">
+        <h1>Entertainment</h1>
+        <p>Discover Apple entertainment.</p>
+    </div>
+</section>
+
+<!-- ACCESSORIES -->
+<section id="accessories" class="page">
+    <div class="product-page">
+        <h1>Accessories</h1>
+        <p>Find something wonderful.</p>
+    </div>
+</section>
+
+<!-- SUPPORT -->
+<section id="support" class="page">
+    <div class="product-page">
+        <h1>Apple Support</h1>
+        <p>We're here to help.</p>
+        <input id="question" placeholder="Search support"
+        style="padding:15px;border-radius:20px;border:1px solid #777;background:#222;color:white">
+        <button class="blue-button" onclick="alert('Search submitted!')">Search</button>
+    </div>
+</section>
+
+<!-- SEARCH -->
+<section id="search" class="page">
+    <div class="product-page">
+        <h1>Search Apple</h1>
+        <input placeholder="Search products..."
+        style="padding:15px;border-radius:20px;width:280px">
+    </div>
+</section>
+
+<!-- BAG -->
+<section id="bag" class="page">
+    <div class="product-page">
+        <h1>Your Bag</h1>
+        <p>Your bag is currently empty.</p>
+        <button class="blue-button" onclick="openPage('store')">Continue Shopping</button>
+    </div>
+</section>
+
+<!-- ORDER -->
+<section id="order" class="page">
+    <div class="product-page">
+        <h1>Pre-order</h1>
+        <p>Choose your Apple product.</p>
+        <select id="product" style="padding:15px;border-radius:20px">
+            <option>MacBook Pro</option>
+            <option>iPhone</option>
+            <option>iPad</option>
+            <option>Apple Watch</option>
+            <option>AirPods</option>
+        </select>
+        <br><br>
+        <button class="blue-button" onclick="alert('Your demo request has been received!')">
+            Continue
+        </button>
+    </div>
+</section>
+
+<footer>
+    Apple Website Concept © 2026
+</footer>
+
+<script>
+function openPage(id) {
+    document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+    });
+
+    document.getElementById(id).classList.add('active');
+
+    window.scrollTo(0, 0);
+
+    history.pushState({page:id}, '', '#' + id);
+}
+
+window.addEventListener('popstate', function() {
+    let id = location.hash.replace('#', '') || 'home';
+
+    if(document.getElementById(id)) {
+        document.querySelectorAll('.page').forEach(page => {
+            page.classList.remove('active');
+        });
+
+        document.getElementById(id).classList.add('active');
+    }
+});
+</script>
+
+</body>
+</html>
